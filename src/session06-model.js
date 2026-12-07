@@ -1,0 +1,9 @@
+// Presentation helpers only. The accepted Session 05 financial engine is authoritative.
+export const TOUR=Object.freeze(['overview','intake','assembly','quality','packaging']);
+export const PROFILES=Object.freeze({detail:1.5,balanced:1});
+export function renderRatio(profile,deviceRatio){if(!Object.hasOwn(PROFILES,profile)||!Number.isFinite(deviceRatio)||deviceRatio<=0)throw new RangeError('Invalid rendering profile');return Math.min(PROFILES[profile],deviceRatio);}
+export function tourIndex(current,direction){if(!Number.isInteger(current)||current<0||current>=TOUR.length||![-1,1].includes(direction))throw new RangeError('Invalid tour step');return Math.max(0,Math.min(TOUR.length-1,current+direction));}
+export function planDisplay(result){return result.rows.map(r=>({id:r.id,utilisation:r.utilisation,limiter:result.limiters.includes(r.id)}));}
+// Perspective framing of a box using the actual horizontal and vertical fields of view.
+export function overviewPose(aspect,fov=42){if(!Number.isFinite(aspect)||aspect<=0||!Number.isFinite(fov)||fov<=0||fov>=180)throw new RangeError('Invalid viewport');const target=[0,.6,.25],v=[.65,.68,1],norm=Math.hypot(...v),back=v.map(n=>n/norm),right=[back[2],0,-back[0]],rn=Math.hypot(...right);right.forEach((n,i)=>right[i]=n/rn);const up=[back[1]*right[2]-back[2]*right[1],back[2]*right[0]-back[0]*right[2],back[0]*right[1]-back[1]*right[0]];const dot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0),tan=Math.tan(fov*Math.PI/360);let d=0;for(const x of [-13.1,13.1])for(const y of [-.4,3.8])for(const z of [-8,8.5]){const p=[x-target[0],y-target[1],z-target[2]];d=Math.max(d,dot(p,back)+1.16*Math.max(Math.abs(dot(p,right))/(tan*aspect),Math.abs(dot(p,up))/tan));}return {target,position:target.map((n,i)=>n+d*back[i])};}
+export function comparableSamples(a,b){return !!a&&!!b&&a.profile===b.profile&&a.width===b.width&&a.height===b.height&&a.shadows!==b.shadows;}

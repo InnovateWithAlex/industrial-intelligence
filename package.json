@@ -1,0 +1,20 @@
+{
+  "name": "industrial-intelligence-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5175 --strictPort",
+    "build": "vite build",
+    "check": "node --check src/main.js && node --check src/settings.js && node --check src/session02.js && node --check src/session02-settings.js && node --check src/session03.js && node --check src/session03-settings.js && node --check src/session03-motion.js && node --check vite.config.js && node --check src/session04.js && node --check src/session04-settings.js && node --check src/session04-model.js && node --check src/session05-finance.js && node --check src/session05.js && node --check src/session05-scene.js && node --check src/session06.js && node --check src/session06-scene.js && node --check src/session06-model.js && node --test tests/session02.test.js tests/session03.test.js tests/session04.test.js tests/session05.test.js tests/session06.test.js"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  }
+}
